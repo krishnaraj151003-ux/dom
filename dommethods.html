@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DOM Methods Real Example</title>
+<style>
+  .highlight {
+    background-color: yellow;
+    color: red;
+    font-weight: bold;
+  }
+  .info {
+    padding: 8px;
+    border: 1px solid #ccc;
+    margin: 5px 0;
+  }
+</style>
+</head>
+<body>
+
+<h2 id="mainTitle">Hello</h2>
+
+<div id="contentBox" class="info">Krish</div>
+
+<p class="info">Message 1: Welcome </p>
+<p class="info">Message 2: Thankyou</p>
+
+<script>
+const title = document.getElementById("mainTitle");
+title.textContent = "DOM Methods Example Page";
+
+const firstPara = document.querySelector(".info");
+firstPara.textContent = "This paragraph changed using querySelector";
+
+const allParas = document.querySelectorAll(".info");
+allParas.forEach((p, i) => {
+  p.textContent = `Message ${i + 1} updated `;
+});
+
+const box = document.getElementById("contentBox");
+box.innerHTML = "<strong>Notice:</strong> change";
+
+box.textContent += " plaintext";
+
+box.classList.add("highlight");
+</script>
+
+</body>
+</html>
